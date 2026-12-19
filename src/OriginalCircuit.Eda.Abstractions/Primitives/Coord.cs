@@ -46,16 +46,21 @@ public readonly struct Coord : IEquatable<Coord>, IComparable<Coord>, IFormattab
 
     private readonly int _value;
 
+    // A scaled value rounded to the nearest unit, half away from zero: 1279.5276 mil is 12795276 units,
+    // which truncation would make 12795275 (the product is 12795275.999...). Overflow and NaN throw.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Coord FromScaled(double units) => new(checked((int)Math.Round(units, MidpointRounding.AwayFromZero)));
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private Coord(int value) => _value = value;
 
     /// <summary>
-    /// Creates a coordinate from a value in mils (1/1000 inch).
+    /// Creates a coordinate from a value in mils (1/1000 inch), rounded to the nearest internal unit.
     /// </summary>
     /// <param name="mils">The value in mils.</param>
     /// <returns>A new <see cref="Coord"/> representing the specified distance.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Coord FromMils(double mils) => new(checked((int)(mils * UnitsPerMil)));
+    public static Coord FromMils(double mils) => FromScaled(mils * UnitsPerMil);
 
     /// <summary>
     /// Gets the value in mils (1/1000 inch).
@@ -65,12 +70,12 @@ public readonly struct Coord : IEquatable<Coord>, IComparable<Coord>, IFormattab
     public double ToMils() => _value / (double)UnitsPerMil;
 
     /// <summary>
-    /// Creates a coordinate from a value in millimeters.
+    /// Creates a coordinate from a value in millimeters, rounded to the nearest internal unit.
     /// </summary>
     /// <param name="mm">The value in millimeters.</param>
     /// <returns>A new <see cref="Coord"/> representing the specified distance.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Coord FromMm(double mm) => new(checked((int)(mm * UnitsPerMm)));
+    public static Coord FromMm(double mm) => FromScaled(mm * UnitsPerMm);
 
     /// <summary>
     /// Gets the value in millimeters.
@@ -80,12 +85,12 @@ public readonly struct Coord : IEquatable<Coord>, IComparable<Coord>, IFormattab
     public double ToMm() => _value / UnitsPerMm;
 
     /// <summary>
-    /// Creates a coordinate from a value in inches.
+    /// Creates a coordinate from a value in inches, rounded to the nearest internal unit.
     /// </summary>
     /// <param name="inches">The value in inches.</param>
     /// <returns>A new <see cref="Coord"/> representing the specified distance.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Coord FromInches(double inches) => new(checked((int)(inches * UnitsPerInch)));
+    public static Coord FromInches(double inches) => FromScaled(inches * UnitsPerInch);
 
     /// <summary>
     /// Gets the value in inches.
