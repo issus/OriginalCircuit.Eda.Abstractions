@@ -63,9 +63,9 @@ public interface IPcbDocument : IAsyncDisposable
     IReadOnlyList<IPcbNet> Nets { get; }
 
     /// <summary>
-    /// The board's net classes.
+    /// The board's classes: named groups of nets, components, pads and differential pairs.
     /// </summary>
-    IReadOnlyList<IPcbNetClass> NetClasses { get; }
+    IReadOnlyList<PcbClass> Classes { get; }
 
     /// <summary>
     /// The board's differential pairs.
@@ -86,6 +86,17 @@ public interface IPcbDocument : IAsyncDisposable
     /// The board's design rules.
     /// </summary>
     IReadOnlyList<PcbDesignRule> DesignRules { get; }
+
+    /// <summary>
+    /// Works out the copper of every object on every copper layer, each as it is made: a pad once for each layer it has
+    /// copper on, a zone as the pieces it is poured in. Keepouts, and planes drawn as what they leave out, are not in it.
+    /// </summary>
+    IReadOnlyList<PcbCopperShape> GetCopper();
+
+    /// <summary>
+    /// Works out the board's holes: those of its vias and pads.
+    /// </summary>
+    IReadOnlyList<PcbHole> GetHoles();
 
     /// <summary>
     /// Gets the bounding box encompassing all board primitives.

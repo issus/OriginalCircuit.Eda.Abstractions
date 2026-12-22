@@ -107,9 +107,10 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | `Layers` | `PcbLayerInfo`: each layer's id (what a primitive's `Layer` holds; ids differ between formats), name, kind and side, copper layers first from top to bottom. |
 | `Stackup` | `PcbStackLayerInfo`: the copper, dielectrics and masks, with thickness, material and dielectric constant. |
 | `Outline` | `PcbOutline`: the board's edge and cut-outs as `PcbOutlineEdge` lines and arcs. |
-| `Nets`, `NetClasses`, `DifferentialPairs` | `IPcbNet`, `IPcbNetClass`, `IPcbDifferentialPair`; primitives name their net by `NetName`. |
+| `Nets`, `DifferentialPairs`, `Classes` | `IPcbNet`, `IPcbDifferentialPair`, `PcbClass` (of nets, components, pads or pairs); primitives name their net by `NetName`. |
 | `Zones`, `Keepouts` | `IPcbZone` (areas to pour with copper), `IPcbKeepout`. |
 | `DesignRules` | `PcbDesignRule`: a typed `PcbRuleConstraint` and the objects it is on as a `PcbRuleScope` tree. A rule or scope that is not modelled is kept as `Other` or `Unknown`, never dropped. |
+| `GetCopper()`, `GetHoles()` | `PcbCopperShape`, `PcbHole`: what every object is on each copper layer, and every hole, as plain geometry. |
 | `CreateTrack`, `CreateArc`, `CreateVia` | Add copper on a net. |
 
 ### Rendering
