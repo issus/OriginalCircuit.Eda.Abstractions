@@ -18,6 +18,21 @@ public interface IPcbComponent : IComponent
     int Layer { get; }
 
     /// <summary>
+    /// The component's name on its board (R1); null for a footprint in a library.
+    /// </summary>
+    string? Designator { get; }
+
+    /// <summary>
+    /// Where the component's reference point is on its board.
+    /// </summary>
+    CoordPoint Location { get; }
+
+    /// <summary>
+    /// How far the component is turned, in degrees anticlockwise.
+    /// </summary>
+    double Rotation { get; }
+
+    /// <summary>
     /// All pads belonging to this component.
     /// </summary>
     IReadOnlyList<IPcbPad> Pads { get; }

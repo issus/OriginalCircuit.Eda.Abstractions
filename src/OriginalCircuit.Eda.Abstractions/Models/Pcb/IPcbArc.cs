@@ -36,4 +36,10 @@ public interface IPcbArc : IPrimitive
     /// The layer the arc is on.
     /// </summary>
     int Layer { get; }
+
+    /// <summary>
+    /// The name of the net the arc is on; null for none. A name set here is the board's to resolve: saving a
+    /// board adds a net it does not have.
+    /// </summary>
+    string? NetName { get; set; }
 }

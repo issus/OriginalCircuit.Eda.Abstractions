@@ -26,4 +26,10 @@ public interface IPcbTrack : IPrimitive
     /// The layer the track is on.
     /// </summary>
     int Layer { get; }
+
+    /// <summary>
+    /// The name of the net the track is on; null for none. A name set here is the board's to resolve: saving a
+    /// board adds a net it does not have.
+    /// </summary>
+    string? NetName { get; set; }
 }

@@ -62,4 +62,10 @@ public interface IPcbPad : IPrimitive
     /// The corner radius percentage for rounded rectangle pads (0-100).
     /// </summary>
     int CornerRadiusPercentage { get; }
+
+    /// <summary>
+    /// The name of the net the pad is on; null for none. A name set here is the board's to resolve: saving a
+    /// board adds a net it does not have.
+    /// </summary>
+    string? NetName { get; set; }
 }

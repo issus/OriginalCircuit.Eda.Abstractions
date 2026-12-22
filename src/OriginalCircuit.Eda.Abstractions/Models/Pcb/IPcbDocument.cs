@@ -43,6 +43,51 @@ public interface IPcbDocument : IAsyncDisposable
     IReadOnlyList<IPcbRegion> Regions { get; }
 
     /// <summary>
+    /// The board's layers: copper from top to bottom, then the others.
+    /// </summary>
+    IReadOnlyList<PcbLayerInfo> Layers { get; }
+
+    /// <summary>
+    /// What the board is built of, from top to bottom; empty when the file does not say.
+    /// </summary>
+    IReadOnlyList<PcbStackLayerInfo> Stackup { get; }
+
+    /// <summary>
+    /// The board's shape; null when it has none.
+    /// </summary>
+    PcbOutline? Outline { get; }
+
+    /// <summary>
+    /// The board's nets.
+    /// </summary>
+    IReadOnlyList<IPcbNet> Nets { get; }
+
+    /// <summary>
+    /// The board's net classes.
+    /// </summary>
+    IReadOnlyList<IPcbNetClass> NetClasses { get; }
+
+    /// <summary>
+    /// The board's differential pairs.
+    /// </summary>
+    IReadOnlyList<IPcbDifferentialPair> DifferentialPairs { get; }
+
+    /// <summary>
+    /// The areas the board fills with copper.
+    /// </summary>
+    IReadOnlyList<IPcbZone> Zones { get; }
+
+    /// <summary>
+    /// The areas closed to copper.
+    /// </summary>
+    IReadOnlyList<IPcbKeepout> Keepouts { get; }
+
+    /// <summary>
+    /// The board's design rules.
+    /// </summary>
+    IReadOnlyList<PcbDesignRule> DesignRules { get; }
+
+    /// <summary>
     /// Gets the bounding box encompassing all board primitives.
     /// </summary>
     CoordRect Bounds { get; }
@@ -95,6 +140,24 @@ public interface IPcbDocument : IAsyncDisposable
     /// <summary>Removes a region from the document.</summary>
     /// <returns><c>true</c> if the region was found and removed; otherwise <c>false</c>.</returns>
     bool RemoveRegion(IPcbRegion region);
+
+    /// <summary>Adds a new track to the board, on a net when one is named (which is added if the board lacks it).</summary>
+    /// <returns>The track.</returns>
+    IPcbTrack CreateTrack(CoordPoint start, CoordPoint end, Coord width, int layer, string? netName = null);
+
+    /// <summary>
+    /// Adds a new arc to the board, anticlockwise from <paramref name="startAngle"/> to <paramref name="endAngle"/>
+    /// (degrees), on a net when one is named.
+    /// </summary>
+    /// <returns>The arc.</returns>
+    IPcbArc CreateArc(CoordPoint center, Coord radius, double startAngle, double endAngle, Coord width, int layer, string? netName = null);
+
+    /// <summary>
+    /// Adds a new via to the board from <paramref name="startLayer"/> to <paramref name="endLayer"/>, both among
+    /// <see cref="Layers"/>, on a net when one is named.
+    /// </summary>
+    /// <returns>The via.</returns>
+    IPcbVia CreateVia(CoordPoint location, Coord diameter, Coord holeSize, int startLayer, int endLayer, string? netName = null);
 
     /// <summary>
     /// Saves the document to a file.

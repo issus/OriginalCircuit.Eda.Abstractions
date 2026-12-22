@@ -97,8 +97,20 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | Interface | Description |
 |-----------|-------------|
 | `IPcbComponent` | Footprint definition — pads, tracks, vias, arcs, texts, regions. |
-| `IPcbDocument` | Top-level PCB — components, pads, vias, tracks, arcs, texts, regions, board bounds. |
+| `IPcbDocument` | Top-level PCB — components, pads, vias, tracks, arcs, texts, regions, board bounds, and the board itself (below). |
 | `IPcbLibrary` | Collection of `IPcbComponent`. |
+
+**The board** — what `IPcbDocument` says beyond its primitives, so that one format's board can be routed, checked or saved as another's:
+
+| Member | Description |
+|--------|-------------|
+| `Layers` | `PcbLayerInfo`: each layer's id (what a primitive's `Layer` holds; ids differ between formats), name, kind and side, copper layers first from top to bottom. |
+| `Stackup` | `PcbStackLayerInfo`: the copper, dielectrics and masks, with thickness, material and dielectric constant. |
+| `Outline` | `PcbOutline`: the board's edge and cut-outs as `PcbOutlineEdge` lines and arcs. |
+| `Nets`, `NetClasses`, `DifferentialPairs` | `IPcbNet`, `IPcbNetClass`, `IPcbDifferentialPair`; primitives name their net by `NetName`. |
+| `Zones`, `Keepouts` | `IPcbZone` (areas to pour with copper), `IPcbKeepout`. |
+| `DesignRules` | `PcbDesignRule`: a typed `PcbRuleConstraint` and the objects it is on as a `PcbRuleScope` tree. A rule or scope that is not modelled is kept as `Other` or `Unknown`, never dropped. |
+| `CreateTrack`, `CreateArc`, `CreateVia` | Add copper on a net. |
 
 ### Rendering
 
