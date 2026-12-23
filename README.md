@@ -96,7 +96,7 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 
 | Interface | Description |
 |-----------|-------------|
-| `IPcbComponent` | Footprint definition — pads, tracks, vias, arcs, texts, regions. |
+| `IPcbComponent` | Footprint definition — pads, tracks, vias, arcs, texts, regions. On a board, also its place, `Courtyard` and `Solids` (`PcbSolid`), and `MoveTo`, `RotateBy` and `Flip`. |
 | `IPcbDocument` | Top-level PCB — components, pads, vias, tracks, arcs, texts, regions, board bounds, and the board itself (below). |
 | `IPcbLibrary` | Collection of `IPcbComponent`. |
 

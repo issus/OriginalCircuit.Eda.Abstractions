@@ -33,6 +33,36 @@ public interface IPcbComponent : IComponent
     double Rotation { get; }
 
     /// <summary>
+    /// The ground the component takes up on its side of the board, as closed outlines: its courtyard, where it stands. Empty
+    /// when its footprint draws none.
+    /// </summary>
+    IReadOnlyList<IReadOnlyList<CoordPoint>> Courtyard { get; }
+
+    /// <summary>
+    /// The solids the component is made of, where it stands. Empty when its footprint has none.
+    /// </summary>
+    IReadOnlyList<PcbSolid> Solids { get; }
+
+    /// <summary>
+    /// Moves the component, with all it is made of, so that its reference point is at a place.
+    /// </summary>
+    /// <param name="location">The place.</param>
+    void MoveTo(CoordPoint location);
+
+    /// <summary>
+    /// Turns the component, with all it is made of, anticlockwise as seen from the top.
+    /// </summary>
+    /// <param name="degrees">How far.</param>
+    /// <param name="center">The point to turn it about; null for its reference point.</param>
+    void RotateBy(double degrees, CoordPoint? center = null);
+
+    /// <summary>
+    /// Turns the component over to the other side of the board: mirrored left to right about its reference point, with every
+    /// layer changed for its opposite. <see cref="Rotation"/> becomes 180° less what it was.
+    /// </summary>
+    void Flip();
+
+    /// <summary>
     /// All pads belonging to this component.
     /// </summary>
     IReadOnlyList<IPcbPad> Pads { get; }

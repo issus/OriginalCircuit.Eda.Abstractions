@@ -111,7 +111,16 @@ public abstract record PcbRuleConstraint
 
     /// <summary>The least distance between components.</summary>
     /// <param name="Gap">The distance.</param>
-    public sealed record ComponentClearance(Coord Gap) : PcbRuleConstraint;
+    public sealed record ComponentClearance(Coord Gap) : PcbRuleConstraint
+    {
+        /// <summary>The least distance between one component and another above it; null for the same as beside it.</summary>
+        public Coord? VerticalGap { get; init; }
+    }
+
+    /// <summary>How high components may be.</summary>
+    /// <param name="Min">The least height.</param>
+    /// <param name="Max">The greatest.</param>
+    public sealed record ComponentHeight(Coord Min, Coord Max) : PcbRuleConstraint;
 
     /// <summary>The nets are supplies, at a voltage.</summary>
     /// <param name="Voltage">The voltage; 0 for a ground.</param>
