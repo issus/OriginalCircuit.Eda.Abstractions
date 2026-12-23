@@ -39,6 +39,11 @@ public interface IPcbComponent : IComponent
     double Rotation { get; }
 
     /// <summary>
+    /// Whether the component is to stay where it is, as a connector or a button that has to fit an enclosure.
+    /// </summary>
+    bool Locked { get; set; }
+
+    /// <summary>
     /// The ground the component takes up on its side of the board, as closed outlines: its courtyard, where it stands. Empty
     /// when its footprint draws none.
     /// </summary>

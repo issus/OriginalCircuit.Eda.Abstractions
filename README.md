@@ -26,7 +26,8 @@ src/OriginalCircuit.Eda.Abstractions/
 ├── Enums/           Shared enumerations (PinElectricalType, PadShape, LineStyle, …)
 ├── Models/          Base interfaces: IPrimitive, IComponent, ILibrary<T>
 │   ├── Sch/         Schematic interfaces (ISchPin, ISchComponent, ISchDocument, …)
-│   └── Pcb/         PCB interfaces (IPcbPad, IPcbComponent, IPcbDocument, …)
+│   ├── Pcb/         PCB interfaces (IPcbPad, IPcbComponent, IPcbDocument, …)
+│   └── Nets/        Netlist interfaces (INetlist, INet, INetPin, …)
 ├── Primitives/      Value types: Coord, CoordPoint, CoordRect, EdaColor
 └── Rendering/       IRenderContext, IRenderer, visitor pattern, RenderOptions
 ```
@@ -96,7 +97,7 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 
 | Interface | Description |
 |-----------|-------------|
-| `IPcbComponent` | Footprint definition — pads, tracks, vias, arcs, texts, regions. On a board, also its place, `Courtyard` and `Solids` (`PcbSolid`), and `MoveTo`, `RotateBy` and `Flip`. |
+| `IPcbComponent` | Footprint definition — pads, tracks, vias, arcs, texts, regions. On a board, also its place, whether it is `Locked` there, `Courtyard` and `Solids` (`PcbSolid`), and `MoveTo`, `RotateBy` and `Flip`. |
 | `IPcbDocument` | Top-level PCB — components, pads, vias, tracks, arcs, texts, regions, board bounds, and the board itself (below). |
 | `IPcbLibrary` | Collection of `IPcbComponent`. |
 
@@ -115,6 +116,18 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | `CreateTrack`, `CreateArc`, `CreateVia` | Add copper on a net. |
 | `SetOutline`, `AddNet`, `CreateDifferentialPair`, `AddClass`, `CreateZone`, `CreateKeepout` | Give a board what another one has. |
 | `AddDesignRule`, `RemoveDesignRule` | Change its rules. A limit or scope the board's format cannot state is refused with `NotSupportedException`, never written as something else. |
+
+### Netlist
+
+What a design's schematics join, whichever format they are in, so that a board can be planned, placed and routed by what they say:
+
+| Interface | Description |
+|-----------|-------------|
+| `INetlist` | The `Nets`, `UnconnectedPins` and `Sheets` of a design. `NetOf(designator, pin)` finds a pin's net by its names on the board. |
+| `INet` | A net: its `Name` on the board and `SchematicName`, what gives it its name (`Naming`), whether it `HasPowerSymbol`, its `Pins`, `Sheets` and `Directives`. |
+| `INetPin` | A pin: its `Designator` on the board and `PinDesignator`, its kind, its `Sheet` and `Location` there. `WireGroup` tells the pins that wires join on the sheet from those joined by name alone. `SchematicPath` is that of its `IPcbComponent`. |
+| `INetlistSheet` | One use of a sheet; a sheet used more than once is there once for each. |
+| `INetDirective` | What a schematic asks of a net: an impedance, voltage, class, pair, length or delay. |
 
 ### Rendering
 
@@ -141,6 +154,8 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | `TextJustification` | BottomLeft, BottomCenter, BottomRight, MiddleLeft, MiddleCenter, MiddleRight, TopLeft, TopCenter, TopRight |
 | `PowerPortStyle` | Circle, Arrow, Bar, Wave, PowerGround, SignalGround, Earth, and others |
 | `SchFillType` | None, Filled, Background |
+| `NetNaming` | None, Label, PowerSymbol, Port, Bundle |
+| `NetDirectiveKind` | Other, Impedance, Frequency, Voltage, DifferentialPair, NetClass, LengthMatch, Rule |
 
 ## Design Principles
 
