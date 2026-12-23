@@ -175,6 +175,41 @@ public interface IPcbDocument : IAsyncDisposable
     /// <returns>The via.</returns>
     IPcbVia CreateVia(CoordPoint location, Coord diameter, Coord holeSize, int startLayer, int endLayer, string? netName = null);
 
+    /// <summary>Adds a net to the board, unless it has one of that name.</summary>
+    /// <returns>The net.</returns>
+    IPcbNet AddNet(string name);
+
+    /// <summary>Adds a differential pair to the board, and its two nets if the board lacks them.</summary>
+    /// <returns>The pair.</returns>
+    IPcbDifferentialPair CreateDifferentialPair(string name, string positiveNetName, string negativeNetName);
+
+    /// <summary>Adds a class to the board, in place of one of the same kind and name.</summary>
+    void AddClass(PcbClass pcbClass);
+
+    /// <summary>Gives the board another shape.</summary>
+    void SetOutline(PcbOutline outline);
+
+    /// <summary>
+    /// Adds a zone to the board on one layer, not yet poured: its copper is made by the format's own software or library.
+    /// </summary>
+    /// <returns>The zone.</returns>
+    IPcbZone CreateZone(IReadOnlyList<PcbOutlineEdge> outline, int layer, string? netName = null, string? name = null, int pourOrder = 0);
+
+    /// <summary>Closes an area of the board to some objects on some copper layers.</summary>
+    void CreateKeepout(IReadOnlyList<CoordPoint> outline, IReadOnlyList<int> layers, bool blocksTracks = true, bool blocksVias = true, bool blocksPours = true);
+
+    /// <summary>
+    /// Adds a design rule to the board. It takes its <see cref="PcbDesignRule.Priority"/> among the rules of its kind,
+    /// moving a rule that has it, and those after, one down; a name already in use gets a number after it.
+    /// </summary>
+    /// <param name="rule">The rule.</param>
+    /// <exception cref="NotSupportedException">The board's format cannot state the rule's limit or scope. The board is unchanged.</exception>
+    void AddDesignRule(PcbDesignRule rule);
+
+    /// <summary>Removes the design rules of a name from the board.</summary>
+    /// <returns><c>true</c> if there was one; otherwise <c>false</c>.</returns>
+    bool RemoveDesignRule(string name);
+
     /// <summary>
     /// Saves the document to a file.
     /// </summary>

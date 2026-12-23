@@ -113,6 +113,8 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | `DesignRules` | `PcbDesignRule`: a typed `PcbRuleConstraint` and the objects it is on as a `PcbRuleScope` tree. A rule or scope that is not modelled is kept as `Other` or `Unknown`, never dropped. |
 | `GetCopper()`, `GetHoles()` | `PcbCopperShape`, `PcbHole`: what every object is on each copper layer, and every hole, as plain geometry. |
 | `CreateTrack`, `CreateArc`, `CreateVia` | Add copper on a net. |
+| `SetOutline`, `AddNet`, `CreateDifferentialPair`, `AddClass`, `CreateZone`, `CreateKeepout` | Give a board what another one has. |
+| `AddDesignRule`, `RemoveDesignRule` | Change its rules. A limit or scope the board's format cannot state is refused with `NotSupportedException`, never written as something else. |
 
 ### Rendering
 
