@@ -23,6 +23,12 @@ public interface IPcbComponent : IComponent
     string? Designator { get; }
 
     /// <summary>
+    /// The way to the component in the schematic: an id for each sheet it is on, from the top one's down, then its own. The
+    /// same part of a sheet that is used more than once has the same ids after that sheet's. Empty when the board does not say.
+    /// </summary>
+    IReadOnlyList<string> SchematicPath { get; }
+
+    /// <summary>
     /// Where the component's reference point is on its board.
     /// </summary>
     CoordPoint Location { get; }

@@ -58,6 +58,12 @@ public interface IPcbDocument : IAsyncDisposable
     IReadOnlyList<PcbImpedanceProfile> ImpedanceProfiles { get; }
 
     /// <summary>
+    /// The point the board's own program shows coordinates from. Coordinates here are not measured from it: a place that
+    /// program shows at (10, 5) is here at the origin plus (10, 5).
+    /// </summary>
+    CoordPoint Origin { get; }
+
+    /// <summary>
     /// The board's shape; null when it has none.
     /// </summary>
     PcbOutline? Outline { get; }
@@ -172,8 +178,15 @@ public interface IPcbDocument : IAsyncDisposable
     /// Adds a new via to the board from <paramref name="startLayer"/> to <paramref name="endLayer"/>, both among
     /// <see cref="Layers"/>, on a net when one is named.
     /// </summary>
+    /// <param name="location">Its centre.</param>
+    /// <param name="diameter">The copper's diameter.</param>
+    /// <param name="holeSize">The hole's.</param>
+    /// <param name="startLayer">The first layer it joins.</param>
+    /// <param name="endLayer">The last.</param>
+    /// <param name="netName">Its net; null for none.</param>
+    /// <param name="like">A via of this board whose other settings, such as its solder mask, the new one gets; null for the usual ones.</param>
     /// <returns>The via.</returns>
-    IPcbVia CreateVia(CoordPoint location, Coord diameter, Coord holeSize, int startLayer, int endLayer, string? netName = null);
+    IPcbVia CreateVia(CoordPoint location, Coord diameter, Coord holeSize, int startLayer, int endLayer, string? netName = null, IPcbVia? like = null);
 
     /// <summary>Adds a net to the board, unless it has one of that name.</summary>
     /// <returns>The net.</returns>
@@ -192,8 +205,18 @@ public interface IPcbDocument : IAsyncDisposable
     /// <summary>
     /// Adds a zone to the board on one layer, not yet poured: its copper is made by the format's own software or library.
     /// </summary>
+    /// <param name="outline">The edge of the area.</param>
+    /// <param name="layer">The layer it fills.</param>
+    /// <param name="netName">Its net; null for none.</param>
+    /// <param name="name">Its name; null for none.</param>
+    /// <param name="pourOrder">When it is poured among the board's zones.</param>
+    /// <param name="like">A zone of this board whose other settings, such as how it is filled, the new one gets; null for the usual ones.</param>
     /// <returns>The zone.</returns>
-    IPcbZone CreateZone(IReadOnlyList<PcbOutlineEdge> outline, int layer, string? netName = null, string? name = null, int pourOrder = 0);
+    IPcbZone CreateZone(IReadOnlyList<PcbOutlineEdge> outline, int layer, string? netName = null, string? name = null, int pourOrder = 0, IPcbZone? like = null);
+
+    /// <summary>Removes a zone from the board, with the copper it was poured to.</summary>
+    /// <returns><c>true</c> if the zone was found and removed; otherwise <c>false</c>.</returns>
+    bool RemoveZone(IPcbZone zone);
 
     /// <summary>Closes an area of the board to some objects on some copper layers.</summary>
     void CreateKeepout(IReadOnlyList<CoordPoint> outline, IReadOnlyList<int> layers, bool blocksTracks = true, bool blocksVias = true, bool blocksPours = true);
@@ -205,6 +228,16 @@ public interface IPcbDocument : IAsyncDisposable
     /// <param name="rule">The rule.</param>
     /// <exception cref="NotSupportedException">The board's format cannot state the rule's limit or scope. The board is unchanged.</exception>
     void AddDesignRule(PcbDesignRule rule);
+
+    /// <summary>
+    /// Gives a design rule another limit of the same kind. Its name, scopes and priority stay, and so does whatever else the
+    /// board's format keeps with it.
+    /// </summary>
+    /// <param name="name">The rule's name.</param>
+    /// <param name="constraint">The new limit.</param>
+    /// <exception cref="ArgumentException">The board has no rule of that name and kind of limit.</exception>
+    /// <exception cref="NotSupportedException">The board's format cannot state the limit. The board is unchanged.</exception>
+    void ChangeDesignRule(string name, PcbRuleConstraint constraint);
 
     /// <summary>Removes the design rules of a name from the board.</summary>
     /// <returns><c>true</c> if there was one; otherwise <c>false</c>.</returns>
