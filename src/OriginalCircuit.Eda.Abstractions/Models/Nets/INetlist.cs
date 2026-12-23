@@ -16,6 +16,11 @@ public interface INetlist
     IReadOnlyList<INetPin> UnconnectedPins { get; }
 
     /// <summary>
+    /// The components.
+    /// </summary>
+    IReadOnlyList<INetlistPart> Parts { get; }
+
+    /// <summary>
     /// The sheets, each as often as it is used. <see cref="INetPin.Sheet"/> and <see cref="INet.Sheets"/> are indexes into it.
     /// </summary>
     IReadOnlyList<INetlistSheet> Sheets { get; }

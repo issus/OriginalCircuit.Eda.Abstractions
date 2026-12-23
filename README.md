@@ -123,9 +123,10 @@ What a design's schematics join, whichever format they are in, so that a board c
 
 | Interface | Description |
 |-----------|-------------|
-| `INetlist` | The `Nets`, `UnconnectedPins` and `Sheets` of a design. `NetOf(designator, pin)` finds a pin's net by its names on the board. |
+| `INetlist` | The `Nets`, `UnconnectedPins`, `Parts` and `Sheets` of a design. `NetOf(designator, pin)` finds a pin's net by its names on the board. |
 | `INet` | A net: its `Name` on the board and `SchematicName`, what gives it its name (`Naming`), whether it `HasPowerSymbol`, its `Pins`, `Sheets` and `Directives`. |
 | `INetPin` | A pin: its `Designator` on the board and `PinDesignator`, its kind, its `Sheet` and `Location` there. `WireGroup` tells the pins that wires join on the sheet from those joined by name alone. `SchematicPath` is that of its `IPcbComponent`. |
+| `INetlistPart` | A component: its `Comment` (such as its value), `Description`, `Pins`, and any other `Parameter` the schematic gives it. |
 | `INetlistSheet` | One use of a sheet; a sheet used more than once is there once for each. |
 | `INetDirective` | What a schematic asks of a net: an impedance, voltage, class, pair, length or delay. |
 
