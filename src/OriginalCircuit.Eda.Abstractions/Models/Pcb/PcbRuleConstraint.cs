@@ -113,6 +113,10 @@ public abstract record PcbRuleConstraint
     /// <param name="Gap">The distance.</param>
     public sealed record ComponentClearance(Coord Gap) : PcbRuleConstraint;
 
+    /// <summary>The nets are supplies, at a voltage.</summary>
+    /// <param name="Voltage">The voltage; 0 for a ground.</param>
+    public sealed record Supply(double Voltage) : PcbRuleConstraint;
+
     /// <summary>Every pin of a net is to be joined.</summary>
     public sealed record FullyRouted : PcbRuleConstraint;
 
