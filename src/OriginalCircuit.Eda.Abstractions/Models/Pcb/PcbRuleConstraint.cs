@@ -36,6 +36,9 @@ public abstract record PcbRuleConstraint
 
         /// <summary>The impedance in ohms the widths are worked out for, when they are.</summary>
         public double? Impedance { get; init; }
+
+        /// <summary>The name of the <see cref="PcbImpedanceProfile"/> the widths are taken from, when they are.</summary>
+        public string? Profile { get; init; }
     }
 
     /// <summary>The gap between the two tracks of a differential pair.</summary>
@@ -53,6 +56,9 @@ public abstract record PcbRuleConstraint
 
         /// <summary>The differential impedance in ohms the pair is worked out for, when it is.</summary>
         public double? Impedance { get; init; }
+
+        /// <summary>The name of the <see cref="PcbImpedanceProfile"/> the widths and gaps are taken from, when they are.</summary>
+        public string? Profile { get; init; }
     }
 
     /// <summary>The size of vias.</summary>
@@ -92,6 +98,9 @@ public abstract record PcbRuleConstraint
     {
         /// <summary>The most their delays may differ by, in picoseconds, when delay is what must match.</summary>
         public double? DelayTolerance { get; init; }
+
+        /// <summary>Whether the nets the rule is on are matched to one another.</summary>
+        public bool BetweenNets { get; init; } = true;
 
         /// <summary>Whether the two nets of a differential pair are matched to each other.</summary>
         public bool WithinPairs { get; init; }

@@ -106,6 +106,7 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 |--------|-------------|
 | `Layers` | `PcbLayerInfo`: each layer's id (what a primitive's `Layer` holds; ids differ between formats), name, kind and side, copper layers first from top to bottom. |
 | `Stackup` | `PcbStackLayerInfo`: the copper, dielectrics and masks, with thickness, material and dielectric constant. |
+| `ImpedanceProfiles` | `PcbImpedanceProfile`: an impedance, and the track width, pair gap and signal delay that go with it on each layer. |
 | `Outline` | `PcbOutline`: the board's edge and cut-outs as `PcbOutlineEdge` lines and arcs. |
 | `Nets`, `DifferentialPairs`, `Classes` | `IPcbNet`, `IPcbDifferentialPair`, `PcbClass` (of nets, components, pads or pairs); primitives name their net by `NetName`. |
 | `Zones`, `Keepouts` | `IPcbZone` (areas to pour with copper), `IPcbKeepout`. |

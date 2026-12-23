@@ -53,6 +53,11 @@ public interface IPcbDocument : IAsyncDisposable
     IReadOnlyList<PcbStackLayerInfo> Stackup { get; }
 
     /// <summary>
+    /// The impedances the board's tracks are worked out for; empty when the file gives none.
+    /// </summary>
+    IReadOnlyList<PcbImpedanceProfile> ImpedanceProfiles { get; }
+
+    /// <summary>
     /// The board's shape; null when it has none.
     /// </summary>
     PcbOutline? Outline { get; }
