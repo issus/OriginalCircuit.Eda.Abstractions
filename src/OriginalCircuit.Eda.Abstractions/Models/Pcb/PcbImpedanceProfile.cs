@@ -24,4 +24,10 @@ public sealed record PcbImpedanceTrack(Coord Width)
 
     /// <summary>How long a signal takes to travel along it, in picoseconds per millimetre, when known.</summary>
     public double? Delay { get; init; }
+
+    /// <summary>
+    /// The copper layers above and below that the impedance is against, where return currents run, by <see cref="PcbLayerInfo.Id"/>;
+    /// empty when not known.
+    /// </summary>
+    public IReadOnlyList<int> References { get; init; } = [];
 }
