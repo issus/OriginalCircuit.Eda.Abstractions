@@ -77,4 +77,10 @@ public enum PcbScopeTest
 
     /// <summary>It is part of a signal path in the path class named.</summary>
     SignalPathClass,
+
+    /// <summary>
+    /// It is a drilled hole, plated or not, that of a via among them. Only for the distance between two kinds of object
+    /// (<c>PcbRuleConstraint.KindClearance</c>): from the hole's edge to the copper beside it.
+    /// </summary>
+    Hole,
 }
