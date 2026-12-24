@@ -109,12 +109,13 @@ var semi  = new EdaColor(0, 128, 255, 128);     // semi-transparent blue
 | `Stackup` | `PcbStackLayerInfo`: the copper, dielectrics and masks, with thickness, material and dielectric constant. |
 | `ImpedanceProfiles` | `PcbImpedanceProfile`: an impedance, and the track width, pair gap and signal delay that go with it on each layer. |
 | `Outline` | `PcbOutline`: the board's edge and cut-outs as `PcbOutlineEdge` lines and arcs. |
-| `Nets`, `DifferentialPairs`, `Classes` | `IPcbNet`, `IPcbDifferentialPair`, `PcbClass` (of nets, components, pads or pairs); primitives name their net by `NetName`. |
+| `Nets`, `DifferentialPairs`, `Classes` | `IPcbNet`, `IPcbDifferentialPair`, `PcbClass` (of nets, components, pads, pairs or signal paths); primitives name their net by `NetName`. |
+| `SignalPaths` | `PcbSignalPath`: the way of one signal from pad to pad, through the resistors and capacitors in series with it, for rules that are about the whole of it (Altium's xSignals). |
 | `Zones`, `Keepouts` | `IPcbZone` (areas to pour with copper), `IPcbKeepout`. |
 | `DesignRules` | `PcbDesignRule`: a typed `PcbRuleConstraint` and the objects it is on as a `PcbRuleScope` tree. A rule or scope that is not modelled is kept as `Other` or `Unknown`, never dropped. |
 | `GetCopper()`, `GetHoles()` | `PcbCopperShape`, `PcbHole`: what every object is on each copper layer, and every hole, as plain geometry. |
 | `CreateTrack`, `CreateArc`, `CreateVia` | Add copper on a net. |
-| `SetOutline`, `AddNet`, `CreateDifferentialPair`, `AddClass`, `CreateZone`, `CreateKeepout` | Give a board what another one has. |
+| `SetOutline`, `AddNet`, `CreateDifferentialPair`, `AddClass`, `AddSignalPath`, `CreateZone`, `CreateKeepout` | Give a board what another one has. |
 | `AddDesignRule`, `RemoveDesignRule` | Change its rules. A limit or scope the board's format cannot state is refused with `NotSupportedException`, never written as something else. |
 
 ### Netlist

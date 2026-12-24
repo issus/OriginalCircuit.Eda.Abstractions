@@ -1,3 +1,4 @@
+using OriginalCircuit.Eda.Enums;
 using OriginalCircuit.Eda.Primitives;
 
 namespace OriginalCircuit.Eda.Models.Pcb;
@@ -74,9 +75,14 @@ public interface IPcbDocument : IAsyncDisposable
     IReadOnlyList<IPcbNet> Nets { get; }
 
     /// <summary>
-    /// The board's classes: named groups of nets, components, pads and differential pairs.
+    /// The board's classes: named groups of nets, components, pads, differential pairs and signal paths.
     /// </summary>
     IReadOnlyList<PcbClass> Classes { get; }
+
+    /// <summary>
+    /// The ways of single signals from one part to another that the board has named, through what is in series with them.
+    /// </summary>
+    IReadOnlyList<PcbSignalPath> SignalPaths { get; }
 
     /// <summary>
     /// The board's differential pairs.
@@ -198,6 +204,19 @@ public interface IPcbDocument : IAsyncDisposable
 
     /// <summary>Adds a class to the board, in place of one of the same kind and name.</summary>
     void AddClass(PcbClass pcbClass);
+
+    /// <summary>Removes a class from the board. What was in it stays, and so do rules that name it.</summary>
+    /// <returns><c>true</c> if there was one; otherwise <c>false</c>.</returns>
+    bool RemoveClass(PcbClassKind kind, string name);
+
+    /// <summary>Adds a signal path to the board, in place of one of the same name.</summary>
+    /// <param name="path">The path.</param>
+    /// <exception cref="ArgumentException">It has fewer than two pads, or one the board lacks.</exception>
+    void AddSignalPath(PcbSignalPath path);
+
+    /// <summary>Removes a signal path from the board, and from the classes it is in.</summary>
+    /// <returns><c>true</c> if there was one; otherwise <c>false</c>.</returns>
+    bool RemoveSignalPath(string name);
 
     /// <summary>Gives the board another shape.</summary>
     void SetOutline(PcbOutline outline);

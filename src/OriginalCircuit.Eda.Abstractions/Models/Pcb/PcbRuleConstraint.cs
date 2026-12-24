@@ -92,7 +92,10 @@ public abstract record PcbRuleConstraint
     /// <param name="Max">The most.</param>
     public sealed record Length(Coord Min, Coord Max) : PcbRuleConstraint;
 
-    /// <summary>How closely the lengths of nets must match.</summary>
+    /// <summary>
+    /// How closely the lengths of nets, or of whole signal paths, must match. Each rule matches what it is on for itself: unlike
+    /// with other limits, one of less importance counts too.
+    /// </summary>
     /// <param name="Tolerance">The most they may differ by.</param>
     public sealed record MatchedLength(Coord Tolerance) : PcbRuleConstraint
     {
@@ -107,6 +110,24 @@ public abstract record PcbRuleConstraint
 
         /// <summary>Whether differential pairs are matched to each other.</summary>
         public bool BetweenPairs { get; init; }
+    }
+
+    /// <summary>The order nets join their pads in.</summary>
+    /// <param name="Order">The order.</param>
+    public sealed record Topology(PcbTopology Order) : PcbRuleConstraint;
+
+    /// <summary>
+    /// Tracks are to have the copper their return current runs in above or below them, without a break: that of the layers
+    /// their impedance is worked out against.
+    /// </summary>
+    /// <param name="Margin">How far that copper is to go on past the track's edges.</param>
+    public sealed record ReturnPath(Coord Margin) : PcbRuleConstraint
+    {
+        /// <summary>The name of the <see cref="PcbImpedanceProfile"/> that tells which layers those are, when one does.</summary>
+        public string? Profile { get; init; }
+
+        /// <summary>Whether the openings round the net's own pads and vias are left out of account.</summary>
+        public bool IgnoresOwnOpenings { get; init; }
     }
 
     /// <summary>The least distance between components.</summary>

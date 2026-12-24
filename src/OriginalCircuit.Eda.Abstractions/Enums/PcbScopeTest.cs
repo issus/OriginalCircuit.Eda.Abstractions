@@ -9,7 +9,7 @@ public enum PcbScopeTest
     /// <summary>Its net is in the net class named.</summary>
     NetClass,
 
-    /// <summary>Its net is one of the differential pair named.</summary>
+    /// <summary>Its net is one of the differential pair named; of any pair, when none is.</summary>
     DifferentialPair,
 
     /// <summary>Its net is one of a differential pair in the pair class named.</summary>
@@ -71,4 +71,10 @@ public enum PcbScopeTest
 
     /// <summary>It is a keepout.</summary>
     Keepout,
+
+    /// <summary>It is part of the signal path named.</summary>
+    SignalPath,
+
+    /// <summary>It is part of a signal path in the path class named.</summary>
+    SignalPathClass,
 }

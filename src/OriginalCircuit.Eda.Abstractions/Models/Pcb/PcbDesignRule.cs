@@ -17,4 +17,7 @@ public sealed record PcbDesignRule(string Name, PcbRuleConstraint Constraint, Pc
 
     /// <summary>Whether the rule is in force.</summary>
     public bool Enabled { get; init; } = true;
+
+    /// <summary>What there is to say of the rule, such as where its limit comes from; null for nothing.</summary>
+    public string? Comment { get; init; }
 }

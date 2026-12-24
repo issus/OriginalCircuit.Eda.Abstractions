@@ -14,4 +14,7 @@ public enum PcbClassKind
 
     /// <summary>Differential pairs, by name.</summary>
     DifferentialPair,
+
+    /// <summary>Signal paths, by name.</summary>
+    SignalPath,
 }
