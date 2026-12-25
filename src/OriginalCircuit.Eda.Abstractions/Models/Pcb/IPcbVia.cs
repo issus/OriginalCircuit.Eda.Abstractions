@@ -37,4 +37,12 @@ public interface IPcbVia : IPrimitive
     /// board adds a net it does not have.
     /// </summary>
     string? NetName { get; set; }
+
+    /// <summary>
+    /// Whether solder mask covers the via on the top of the board. Setting it holds for this via, whatever the board's rules say.
+    /// </summary>
+    bool IsTentedTop { get; set; }
+
+    /// <summary>The same for the bottom of the board.</summary>
+    bool IsTentedBottom { get; set; }
 }

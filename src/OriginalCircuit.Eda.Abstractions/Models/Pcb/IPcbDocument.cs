@@ -190,7 +190,8 @@ public interface IPcbDocument : IAsyncDisposable
     /// <param name="startLayer">The first layer it joins.</param>
     /// <param name="endLayer">The last.</param>
     /// <param name="netName">Its net; null for none.</param>
-    /// <param name="like">A via of this board whose other settings, such as its solder mask, the new one gets; null for the usual ones.</param>
+    /// <param name="like">A via of this board whose other settings, such as its solder mask, the new one gets; null for those
+    /// the board's rules give it, or that its other vias have.</param>
     /// <returns>The via.</returns>
     IPcbVia CreateVia(CoordPoint location, Coord diameter, Coord holeSize, int startLayer, int endLayer, string? netName = null, IPcbVia? like = null);
 
